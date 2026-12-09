@@ -51,12 +51,13 @@ commit notebook outputs containing secrets.
 
 To download every visible variable for a site and plot values, QC flags and
 potential gaps, open `advanced-download-full-site.ipynb`. It saves JSON and plot
-files under the gitignored `downloads/` directory.
+files under the gitignored `downloads/` directory, and can combine the data
+into wide CSV and NetCDF files.
 
 For short Python `requests` examples, open `simple-python-examples.ipynb`. For
 curl without Python HTTP code, open `simple-curl-examples.ipynb`. Its Bash cell
-requires `curl` and a trusted, shell-compatible `.env` file; it can also be run
-in a terminal.
+requires `curl`; its separate setup cell uses the IPython dotenv extension to
+load `.env` for the Bash cells.
 
 ### R example
 
