@@ -24,8 +24,9 @@ python -m pip install --upgrade pip
 python -m pip install jupyterlab ipykernel python-dotenv requests pandas matplotlib xarray "h5netcdf[h5py]"
 ```
 
+### Credentials
 Copy `.env.example` to `.env` in the repository root, then replace the
-placeholder values with your API credentials:
+placeholder values with your API credentials `CLIENT_ID` and `CLIENT_SECRET`:
 
 ```bash
 cp .env.example .env
@@ -35,23 +36,24 @@ cp .env.example .env
 actual credentials private. The notebook loads the variables from `.env` when
 it starts.
 
-After either option, register and start the Jupyter kernel:
+### Start Jupyter notebook
+After either uv/pip option, register and start the Jupyter kernel:
 
 ```bash
 python -m ipykernel install --user --name snowpi-api --display-name "Python (snowpi-api)"
 jupyter lab
 ```
 
-Open `api-user-guide.ipynb` and select the **Python (snowpi-api)** kernel. You
+Open `advanced-user-guide.ipynb` and select the **Python (snowpi-api)** kernel. You
 will need a SnowPI API client ID and secret from the portal operator. The
 notebook reads them from `.env`; do not save credentials in notebook cells or
 commit notebook outputs containing secrets.
 
 To download every visible variable for a site and plot values, QC flags and
-potential gaps, open `site-download-and-plots.ipynb`. It saves JSON and plot
+potential gaps, open `advanced-download-full-site.ipynb`. It saves JSON and plot
 files under the gitignored `downloads/` directory.
 
-For short Python `requests` examples, open `simple-api-examples.ipynb`. For
+For short Python `requests` examples, open `simple-python-examples.ipynb`. For
 curl without Python HTTP code, open `simple-curl-examples.ipynb`. Its Bash cell
 requires `curl` and a trusted, shell-compatible `.env` file; it can also be run
 in a terminal.
