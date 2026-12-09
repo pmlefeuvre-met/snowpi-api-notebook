@@ -46,3 +46,26 @@ Open `api-user-guide.ipynb` and select the **Python (snowpi-api)** kernel. You
 will need a SnowPI API client ID and secret from the portal operator. The
 notebook reads them from `.env`; do not save credentials in notebook cells or
 commit notebook outputs containing secrets.
+
+To download every visible variable for a site and plot values, QC flags and
+potential gaps, open `site-download-and-plots.ipynb`. It saves JSON and plot
+files under the gitignored `downloads/` directory.
+
+For short Python `requests` examples, open `simple-api-examples.ipynb`. For
+curl without Python HTTP code, open `simple-curl-examples.ipynb`. Its Bash cell
+requires `curl` and a trusted, shell-compatible `.env` file; it can also be run
+in a terminal.
+
+### R example
+
+For `simple-r-examples.ipynb`, install R (version 4.1 or later) and, with
+the Jupyter environment activated, install `httr2` and the R kernel into a
+writable R library:
+
+```bash
+Rscript -e 'install.packages(c("httr2", "IRkernel"), repos = "https://cloud.r-project.org")'
+Rscript -e 'IRkernel::installspec(name = "snowpi-r", displayname = "R (snowpi)")'
+```
+
+Restart Jupyter if it was already running, then select **R (snowpi)** for the
+notebook. R reads the same `.env` file using `readRenviron()`.
