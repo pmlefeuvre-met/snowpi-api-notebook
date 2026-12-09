@@ -24,15 +24,16 @@ python -m pip install --upgrade pip
 python -m pip install jupyterlab ipykernel python-dotenv requests pandas matplotlib xarray "h5netcdf[h5py]"
 ```
 
-Create a `.env` file in the repository root with your API credentials:
+Copy `.env.example` to `.env` in the repository root, then replace the
+placeholder values with your API credentials:
 
-```dotenv
-CLIENT_ID=your-client-id
-CLIENT_SECRET=your-client-secret
+```bash
+cp .env.example .env
 ```
 
-`.env` is excluded from version control. Keep the actual credentials private.
-The notebook loads these variables when it starts.
+`.env` is excluded from version control; `.env.example` is safe to share. Keep
+actual credentials private. The notebook loads the variables from `.env` when
+it starts.
 
 After either option, register and start the Jupyter kernel:
 
