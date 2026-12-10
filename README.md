@@ -24,6 +24,14 @@ python -m pip install --upgrade pip
 python -m pip install jupyterlab ipykernel python-dotenv requests pandas matplotlib xarray "h5netcdf[h5py]"
 ```
 
+### Option 3: venv and pip
+
+```bash
+conda create -n snowpi -c conda-forge --override-channels \
+python jupyterlab ipykernel python-dotenv requests pandas matplotlib xarray h5netcdf h5py
+conda activate snowpi
+```
+
 ### Credentials
 Copy `.env.example` to `.env` in the repository root, then replace the
 placeholder values with your API credentials `CLIENT_ID` and `CLIENT_SECRET`:
